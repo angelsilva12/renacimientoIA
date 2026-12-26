@@ -18,6 +18,7 @@ public class RenacimientoClient {
         modBus.addListener(SurvivalClient::registerHud);
         NeoForge.EVENT_BUS.addListener(SurvivalClient::onEmptyClick);
         NeoForge.EVENT_BUS.addListener(SurvivalClient::onBlockClick);
+        NeoForge.EVENT_BUS.addListener(SurvivalClient::onStartEating);
         SyncNeedsPayload.clientHandler = data -> SurvivalClient.state = data;
         container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
         OpenTabletPayload.clientHandler = data -> Minecraft.getInstance().setScreen(new TabletScreen(data));

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "llena=false": {
+      "model": "renacimiento:block/tina"
+    },
+    "llena=true": {
+      "model": "renacimiento:block/tina_llena"
+    }
+  }
+}

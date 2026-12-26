@@ -2,10 +2,12 @@ package com.renacimiento.survival;
 
 import com.renacimiento.core.ModContent;
 import java.util.function.Supplier;
+import java.util.function.UnaryOperator;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.damagesource.DamageType;
+import net.minecraft.world.entity.player.Player;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -20,6 +22,10 @@ public final class SurvivalContent {
 
     public static final ResourceKey<DamageType> DEHYDRATION = ResourceKey.create(Registries.DAMAGE_TYPE,
             ResourceLocation.fromNamespaceAndPath(ModContent.MODID, "deshidratacion"));
+
+    public static void update(Player player, UnaryOperator<SurvivalData> change) {
+        player.setData(DATA, change.apply(player.getData(DATA)));
+    }
 
     public static void register(IEventBus modBus) {
         ATTACHMENTS.register(modBus);

@@ -7,6 +7,12 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 import net.minecraft.commands.Commands;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.item.ItemUtils;
+import net.minecraft.world.item.alchemy.PotionContents;
+import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -41,6 +47,7 @@ public final class SurvivalEvents {
         bus.addListener(SurvivalEvents::onFinishUsing);
         bus.addListener(SurvivalEvents::onUseItem);
         bus.addListener(SurvivalEvents::onCommands);
+        Hygiene.register(bus);
     }
 
     /** Se ejecuta una vez por segundo. */
@@ -80,7 +87,17 @@ public final class SurvivalEvents {
             fatigue = Math.max(fatigue, Math.min(60, days * 20));
         }
         fatigue = Math.max(0, Math.min(100, fatigue));
-        player.setData(SurvivalContent.DATA, new SurvivalData(water, fatigue, awake));
+
+        float hygieneRate = RenacimientoConfig.HYGIENE_RATE.get().floatValue();
+        float body = data.body();
+        if (!player.isInWater()) body -= 0.035f * hygieneRate * (effort ? 2 : 1);
+        else if (body < 60) body = Math.min(60, body + 1); // enjuague sin jabón
+        float mouth = data.mouth() - 0.015f * hygieneRate;
+        SurvivalData updated = new SurvivalData(water, fatigue, awake, body, mouth);
+        player.setData(SurvivalContent.DATA, updated);
+        if (updated.mouth() < 30 && player.tickCount % 1200 == 0) {
+            Drinking.message(player, "message.renacimiento.muela");
+        }
 
         if (player.isSprinting()) player.causeFoodExhaustion(0.2f);
         if (fatigue >= 70) player.causeFoodExhaustion(0.05f);
@@ -89,7 +106,8 @@ public final class SurvivalEvents {
         else setPenalty(player, 0, 0);
 
         if (water <= 0 && player.tickCount % 80 == 0) dehydrate(player, level);
-        PacketDistributor.sendToPlayer(player, new SyncNeedsPayload(water, fatigue, days));
+        PacketDistributor.sendToPlayer(player, new SyncNeedsPayload(water, fatigue, days,
+                updated.body(), updated.mouth()));
     }
 
     /** Mismos límites que el hambre vanilla según la dificultad. */
@@ -119,17 +137,14 @@ public final class SurvivalEvents {
         if (!(event.getLevel() instanceof ServerLevel level)) return;
         for (ServerPlayer player : level.players()) {
             if (!player.isSleepingLongEnough()) continue;
-            SurvivalData data = player.getData(SurvivalContent.DATA);
-            player.setData(SurvivalContent.DATA,
-                    new SurvivalData(data.hydration(), Math.max(0, data.fatigue() - 70), 0));
+            SurvivalContent.update(player, data -> new SurvivalData(
+                    data.hydration(), data.fatigue() - 70, 0, data.body(), data.mouth()));
         }
     }
 
     private static void onBreak(BlockEvent.BreakEvent event) {
         if (!(event.getPlayer() instanceof ServerPlayer player) || player.isCreative()) return;
-        SurvivalData data = player.getData(SurvivalContent.DATA);
-        player.setData(SurvivalContent.DATA,
-                new SurvivalData(data.hydration(), Math.min(100, data.fatigue() + 0.1f), data.awake()));
+        SurvivalContent.update(player, data -> data.addFatigue(0.1f).addBody(-0.05f));
         player.causeFoodExhaustion(0.02f);
     }
 
@@ -142,30 +157,60 @@ public final class SurvivalEvents {
                 || stack.is(Items.BEETROOT_SOUP) || stack.is(Items.SUSPICIOUS_STEW)) water = 4;
         else if (stack.is(Items.MELON_SLICE)) water = 2;
         else if (stack.is(Items.APPLE) || stack.is(Items.SWEET_BERRIES)) water = 1;
-        if (water > 0) Drinking.add(player, water);
+        float amount = water;
+        if (amount > 0) SurvivalContent.update(player, data -> data.addWater(amount));
+
+        // Las botellas de agua se llenan del mundo: cuentan como agua sin tratar.
+        if (stack.is(Items.POTION)
+                && stack.getOrDefault(DataComponents.POTION_CONTENTS, PotionContents.EMPTY).is(Potions.WATER)) {
+            Drinking.risk(player, 1);
+        }
+        if (stack.has(DataComponents.FOOD)) {
+            boolean sweet = stack.is(Items.COOKIE) || stack.is(Items.PUMPKIN_PIE)
+                    || stack.is(Items.HONEY_BOTTLE) || stack.is(Items.SWEET_BERRIES);
+            SurvivalContent.update(player, data -> data.addMouth(sweet ? -10 : -4));
+        }
     }
 
+    /** Clic con un cuenco sobre agua: lo llena de agua sucia. */
     private static void onUseItem(PlayerInteractEvent.RightClickItem event) {
-        if (event.getEntity() instanceof ServerPlayer player && event.getItemStack().is(Items.BOWL)
-                && Drinking.fromWater(player, 5)) {
-            event.setCancellationResult(InteractionResult.SUCCESS);
-            event.setCanceled(true);
+        if (!(event.getEntity() instanceof ServerPlayer player) || !event.getItemStack().is(Items.BOWL)) return;
+        BlockPos pos = Drinking.waterInSight(player);
+        if (pos == null) return;
+        if (Drinking.isSalty(player, pos)) {
+            Drinking.message(player, "message.renacimiento.agua_salada");
+        } else {
+            player.setItemInHand(event.getHand(), ItemUtils.createFilledResult(event.getItemStack(), player,
+                    new ItemStack(SurvivalItems.DIRTY_WATER.get())));
+            Drinking.sound(player, SoundEvents.BOTTLE_FILL);
         }
+        event.setCancellationResult(InteractionResult.SUCCESS);
+        event.setCanceled(true);
     }
 
     private static void onCommands(RegisterCommandsEvent event) {
         event.getDispatcher().register(Commands.literal("renacimiento")
                 .requires(source -> source.hasPermission(2))
                 .then(Commands.literal("necesidades")
-                        .then(Commands.argument("hidratacion", IntegerArgumentType.integer(0, 20))
+                        .then(Commands.argument("agua", IntegerArgumentType.integer(0, 20))
                                 .then(Commands.argument("fatiga", IntegerArgumentType.integer(0, 100))
                                         .executes(context -> {
-                                            ServerPlayer player = context.getSource().getPlayerOrException();
-                                            SurvivalData data = player.getData(SurvivalContent.DATA);
-                                            player.setData(SurvivalContent.DATA, new SurvivalData(
-                                                    IntegerArgumentType.getInteger(context, "hidratacion"),
-                                                    IntegerArgumentType.getInteger(context, "fatiga"),
-                                                    data.awake()));
+                                            int water = IntegerArgumentType.getInteger(context, "agua");
+                                            int fatigue = IntegerArgumentType.getInteger(context, "fatiga");
+                                            SurvivalContent.update(context.getSource().getPlayerOrException(),
+                                                    data -> new SurvivalData(water, fatigue, data.awake(),
+                                                            data.body(), data.mouth()));
+                                            return 1;
+                                        }))))
+                .then(Commands.literal("higiene")
+                        .then(Commands.argument("cuerpo", IntegerArgumentType.integer(0, 100))
+                                .then(Commands.argument("boca", IntegerArgumentType.integer(0, 100))
+                                        .executes(context -> {
+                                            int body = IntegerArgumentType.getInteger(context, "cuerpo");
+                                            int mouth = IntegerArgumentType.getInteger(context, "boca");
+                                            SurvivalContent.update(context.getSource().getPlayerOrException(),
+                                                    data -> new SurvivalData(data.hydration(), data.fatigue(),
+                                                            data.awake(), body, mouth));
                                             return 1;
                                         })))));
     }

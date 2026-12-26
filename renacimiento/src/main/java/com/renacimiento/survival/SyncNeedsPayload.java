@@ -9,7 +9,7 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
 
 /** Servidor -> cliente: estado de las necesidades. */
-public record SyncNeedsPayload(float hydration, float fatigue, int daysAwake) implements CustomPacketPayload {
+public record SyncNeedsPayload(float hydration, float fatigue, int daysAwake, float body, float mouth) implements CustomPacketPayload {
     public static final Type<SyncNeedsPayload> TYPE =
             new Type<>(ResourceLocation.fromNamespaceAndPath(ModContent.MODID, "necesidades"));
 
@@ -17,6 +17,8 @@ public record SyncNeedsPayload(float hydration, float fatigue, int daysAwake) im
             ByteBufCodecs.FLOAT, SyncNeedsPayload::hydration,
             ByteBufCodecs.FLOAT, SyncNeedsPayload::fatigue,
             ByteBufCodecs.VAR_INT, SyncNeedsPayload::daysAwake,
+            ByteBufCodecs.FLOAT, SyncNeedsPayload::body,
+            ByteBufCodecs.FLOAT, SyncNeedsPayload::mouth,
             SyncNeedsPayload::new);
 
     public static Consumer<SyncNeedsPayload> clientHandler = payload -> {};

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "renacimiento:carnes_grasas"
+    }
+  ],
+  "result": {
+    "id": "renacimiento:sebo",
+    "count": 1
+  }
+}

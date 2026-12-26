@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "category": "misc",
+  "ingredient": {
+    "item": "renacimiento:mezcla_jabon"
+  },
+  "result": {
+    "id": "renacimiento:jabon"
+  },
+  "experience": 0.1,
+  "cookingtime": 600
+}

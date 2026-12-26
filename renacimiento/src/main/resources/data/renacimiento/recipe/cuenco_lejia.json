@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "renacimiento:cuencos_de_agua"
+    },
+    {
+      "item": "renacimiento:ceniza"
+    },
+    {
+      "item": "renacimiento:ceniza"
+    }
+  ],
+  "result": {
+    "id": "renacimiento:cuenco_lejia",
+    "count": 1
+  }
+}

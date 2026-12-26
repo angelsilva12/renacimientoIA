@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "material": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "renacimiento:cuenco_agua_filtrada"
+          }
+        ]
+      }
+    },
+    "receta": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "renacimiento:agua_potable_horno"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "material",
+      "receta"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "renacimiento:agua_potable_horno"
+    ]
+  }
+}

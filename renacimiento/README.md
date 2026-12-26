@@ -1,34 +1,38 @@
-# Renacimiento 0.2.0 (Punto 2: supervivencia)
+# Renacimiento 0.3.0 (Punto 3: higiene y agua)
 Minecraft 1.21.1 · NeoForge 21.1.268 · Java 21
 
-## Funcionalidades nuevas
-- Hidratación (0-20): baja más al correr, nadar, en zonas cálidas y en el Nether. En 0 hace daño según la dificultad.
-- Fatiga (0-100): sube con el tiempo, al correr, nadar y picar. Desde 70 reduce velocidad y minado; desde 90, más.
-- Descanso: agacharte quieto o dormir. Cada 20 minutos de juego sin dormir sube el mínimo de fatiga.
-- Beber: agachado con la mano vacía (+2) o usando un cuenco (+5) sobre una fuente de agua. Pociones y leche +6, sopas +4, sandía +2, manzana y bayas +1.
-- El esfuerzo y la fatiga alta gastan más comida.
-- Barras en pantalla, estado en la tablilla, comando `/renacimiento necesidades <agua> <fatiga>` (operadores).
-- Configuración: `ritmoSed`, `ritmoFatiga`.
+## Cadenas de fabricación
+- **Agua potable:** cuenco sobre agua dulce → agua sucia → clic en el filtro → filtrada → fogata u horno → potable.
+- **Filtro:** tablones a los lados; en la columna central, arena, carbón vegetal y grava. Filtra 8 cuencos; se recarga con carbón vegetal.
+- **Jabón:** palo en horno o fogata → ceniza. Cuenco con agua + 2 cenizas → lejía. Cerdo, res o cordero crudo → sebo. Lejía + sebo → mezcla → horno o fogata → jabón (8 usos).
+- **Ramita para masticar:** 2 palos + carbón vegetal (da 2).
+- **Tina:** 7 tablones en forma de U. Se llena con un cubo de agua.
+
+## Cómo funciona
+- Higiene corporal (0-100): baja con el tiempo, el doble al correr. Agua sin jabón: hasta 60. Jabón dentro del agua: +50. Tina: +40 con la mano vacía, +100 con jabón.
+- Higiene bucal (0-100): baja con el tiempo y al comer (más con dulces). Ramita: +50.
+- Higiene corporal < 30: curas la mitad (< 10, un cuarto). Bucal < 30: comes a la mitad de velocidad.
+- Riesgo de malestar (hambre y náuseas): agua sucia 35 %, filtrada 9 %, potable 0 %. Sorbo con la mano 14 % (pantano 28 %). El agua de mar deshidrata.
+- Las botellas de agua cuentan como agua sucia.
+- Comandos (operadores): `/renacimiento necesidades <agua> <fatiga>` y `/renacimiento higiene <cuerpo> <boca>`.
+- Configuración: `ritmoHigiene`, `riesgoAguaSucia`.
+
+## Cambio respecto a 0.2
+El cuenco ya no bebe directo del agua: primero se llena y luego se bebe.
 
 ## Pruebas pendientes
-- [ ] Aparecen las barras en supervivencia y no en creativo.
-- [ ] `/renacimiento necesidades 5 0`: barra roja y estado sediento.
-- [ ] Beber con la mano y con cuenco sube el agua.
-- [ ] `/renacimiento necesidades 0 0`: recibes daño.
-- [ ] `/renacimiento necesidades 20 95`: caminas y picas más lento.
-- [ ] Agachado y quieto baja la fatiga; dormir la baja 70.
-- [ ] Salir y entrar conserva los valores; morir los reinicia.
-- [ ] Lo de 0.1 sigue funcionando.
-- [ ] Servidor dedicado.
+- [ ] Cadena completa de agua potable y de jabón.
+- [ ] El filtro se satura tras 8 cuencos y se recarga.
+- [ ] Tina: llenar, bañarse con y sin jabón.
+- [ ] `/renacimiento higiene 5 5`: barras rojas, curación lenta y comer lento.
+- [ ] Beber en el mar resta agua.
+- [ ] Una partida de 0.2 conserva sus datos.
+- [ ] Lo de 0.1 y 0.2 sigue funcionando. Servidor dedicado.
 
 ## Limitaciones
-- Toda agua es potable (la contaminada llega en 0.3).
-- En multijugador, el gran descanso solo se aplica cuando la noche se salta.
-- El equilibrio de los ritmos es provisional.
-
-## Decisiones
-- Necesidades en el paquete `survival`, con datos separados de 0.1 para no romper partidas.
-- El servidor calcula; el cliente solo dibuja y pide beber.
+- Las enfermedades reales llegan en 0.4 y 0.5; el malestar es provisional.
+- Filtrar y hervir está simplificado; el agua de la tina se ve como un color plano.
+- Si mueres, las necesidades vuelven al máximo.
 
 ## Próximo punto
-Higiene y agua (0.3), tras tu aprobación.
+Biología (0.4), tras tu aprobación.

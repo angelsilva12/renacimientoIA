@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "renacimiento:cuenco_lejia"
+    },
+    {
+      "item": "renacimiento:sebo"
+    }
+  ],
+  "result": {
+    "id": "renacimiento:mezcla_jabon",
+    "count": 1
+  }
+}

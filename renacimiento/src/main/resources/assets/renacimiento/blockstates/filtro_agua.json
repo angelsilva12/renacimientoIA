@@ -1,0 +1,31 @@
+{
+  "variants": {
+    "carga=0": {
+      "model": "renacimiento:block/filtro_agua_saturado"
+    },
+    "carga=1": {
+      "model": "renacimiento:block/filtro_agua"
+    },
+    "carga=2": {
+      "model": "renacimiento:block/filtro_agua"
+    },
+    "carga=3": {
+      "model": "renacimiento:block/filtro_agua"
+    },
+    "carga=4": {
+      "model": "renacimiento:block/filtro_agua"
+    },
+    "carga=5": {
+      "model": "renacimiento:block/filtro_agua"
+    },
+    "carga=6": {
+      "model": "renacimiento:block/filtro_agua"
+    },
+    "carga=7": {
+      "model": "renacimiento:block/filtro_agua"
+    },
+    "carga=8": {
+      "model": "renacimiento:block/filtro_agua"
+    }
+  }
+}

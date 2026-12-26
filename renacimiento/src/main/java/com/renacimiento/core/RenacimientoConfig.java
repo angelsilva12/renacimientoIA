@@ -17,6 +17,14 @@ public final class RenacimientoConfig {
             .comment("Multiplicador de la fatiga")
             .defineInRange("ritmoFatiga", 1.0, 0.0, 10.0);
 
+    public static final ModConfigSpec.DoubleValue HYGIENE_RATE = BUILDER
+            .comment("Multiplicador de la pérdida de higiene")
+            .defineInRange("ritmoHigiene", 1.0, 0.0, 10.0);
+
+    public static final ModConfigSpec.DoubleValue WATER_RISK = BUILDER
+            .comment("Probabilidad de malestar al beber un cuenco de agua sucia")
+            .defineInRange("riesgoAguaSucia", 0.35, 0.0, 1.0);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private RenacimientoConfig() {}
