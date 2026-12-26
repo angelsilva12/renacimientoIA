@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "arcilla": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:clay_ball"
+          }
+        ]
+      }
+    },
+    "receta": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "renacimiento:tablilla_registro"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "arcilla",
+      "receta"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "renacimiento:tablilla_registro"
+    ]
+  }
+}

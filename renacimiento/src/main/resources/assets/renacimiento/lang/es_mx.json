@@ -1,0 +1,12 @@
+{
+  "item.renacimiento.tablilla_registro": "Tablilla de registro",
+  "item.renacimiento.tablilla_registro.desc": "Clic derecho para consultar tu progreso",
+  "itemGroup.renacimiento": "Renacimiento",
+  "screen.renacimiento.tablilla": "Tablilla de registro",
+  "screen.renacimiento.inicio": "Empezaste el día %s",
+  "screen.renacimiento.dias": "Días transcurridos: %s",
+  "screen.renacimiento.lecturas": "Veces consultada: %s",
+  "screen.renacimiento.lema": "Observa, anota, reconstruye.",
+  "renacimiento.configuration.title": "Configuración de Renacimiento",
+  "renacimiento.configuration.entregarTablillaAlEntrar": "Entregar tablilla al entrar"
+}

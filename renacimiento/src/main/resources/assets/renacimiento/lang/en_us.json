@@ -1,0 +1,12 @@
+{
+  "item.renacimiento.tablilla_registro": "Record Tablet",
+  "item.renacimiento.tablilla_registro.desc": "Right-click to check your progress",
+  "itemGroup.renacimiento": "Renacimiento",
+  "screen.renacimiento.tablilla": "Record Tablet",
+  "screen.renacimiento.inicio": "You started on day %s",
+  "screen.renacimiento.dias": "Days elapsed: %s",
+  "screen.renacimiento.lecturas": "Times read: %s",
+  "screen.renacimiento.lema": "Observe, record, rebuild.",
+  "renacimiento.configuration.title": "Renacimiento Configuration",
+  "renacimiento.configuration.entregarTablillaAlEntrar": "Give tablet on first join"
+}
