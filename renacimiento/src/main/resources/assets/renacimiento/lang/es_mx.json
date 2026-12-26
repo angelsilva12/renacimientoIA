@@ -8,5 +8,18 @@
   "screen.renacimiento.lecturas": "Veces consultada: %s",
   "screen.renacimiento.lema": "Observa, anota, reconstruye.",
   "renacimiento.configuration.title": "Configuración de Renacimiento",
-  "renacimiento.configuration.entregarTablillaAlEntrar": "Entregar tablilla al entrar"
+  "renacimiento.configuration.entregarTablillaAlEntrar": "Entregar tablilla al entrar",
+  "hud.renacimiento.agua": "Agua",
+  "hud.renacimiento.fatiga": "Fatiga",
+  "screen.renacimiento.agua": "Hidratación: %s/20",
+  "screen.renacimiento.fatiga": "Fatiga: %s/100",
+  "screen.renacimiento.sin_dormir": "Días sin dormir: %s",
+  "screen.renacimiento.estado.bien": "Estado: en buena forma",
+  "screen.renacimiento.estado.sediento": "Estado: sediento",
+  "screen.renacimiento.estado.cansado": "Estado: cansado",
+  "screen.renacimiento.estado.agotado": "Estado: agotado",
+  "screen.renacimiento.estado.deshidratado": "Estado: deshidratado",
+  "death.attack.renacimiento.deshidratacion": "%1$s murió de deshidratación",
+  "renacimiento.configuration.ritmoSed": "Ritmo de la sed",
+  "renacimiento.configuration.ritmoFatiga": "Ritmo de la fatiga"
 }

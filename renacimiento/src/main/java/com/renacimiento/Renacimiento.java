@@ -4,6 +4,9 @@ import com.renacimiento.core.CoreEvents;
 import com.renacimiento.core.ModContent;
 import com.renacimiento.core.OpenTabletPayload;
 import com.renacimiento.core.RenacimientoConfig;
+import com.renacimiento.survival.SurvivalContent;
+import com.renacimiento.survival.SurvivalEvents;
+import com.renacimiento.survival.SurvivalNetwork;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
@@ -17,5 +20,8 @@ public class Renacimiento {
         modBus.addListener(OpenTabletPayload::register);
         container.registerConfig(ModConfig.Type.COMMON, RenacimientoConfig.SPEC);
         NeoForge.EVENT_BUS.addListener(CoreEvents::onLogin);
+        SurvivalContent.register(modBus);
+        modBus.addListener(SurvivalNetwork::register);
+        SurvivalEvents.register(NeoForge.EVENT_BUS);
     }
 }

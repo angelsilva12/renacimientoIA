@@ -9,6 +9,14 @@ public final class RenacimientoConfig {
             .comment("Entregar la Tablilla de registro al entrar por primera vez a un mundo")
             .define("entregarTablillaAlEntrar", true);
 
+    public static final ModConfigSpec.DoubleValue THIRST_RATE = BUILDER
+            .comment("Multiplicador de la sed")
+            .defineInRange("ritmoSed", 1.0, 0.0, 10.0);
+
+    public static final ModConfigSpec.DoubleValue FATIGUE_RATE = BUILDER
+            .comment("Multiplicador de la fatiga")
+            .defineInRange("ritmoFatiga", 1.0, 0.0, 10.0);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private RenacimientoConfig() {}

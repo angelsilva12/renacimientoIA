@@ -8,5 +8,18 @@
   "screen.renacimiento.lecturas": "Times read: %s",
   "screen.renacimiento.lema": "Observe, record, rebuild.",
   "renacimiento.configuration.title": "Renacimiento Configuration",
-  "renacimiento.configuration.entregarTablillaAlEntrar": "Give tablet on first join"
+  "renacimiento.configuration.entregarTablillaAlEntrar": "Give tablet on first join",
+  "hud.renacimiento.agua": "Water",
+  "hud.renacimiento.fatiga": "Fatigue",
+  "screen.renacimiento.agua": "Hydration: %s/20",
+  "screen.renacimiento.fatiga": "Fatigue: %s/100",
+  "screen.renacimiento.sin_dormir": "Days without sleep: %s",
+  "screen.renacimiento.estado.bien": "Condition: fine",
+  "screen.renacimiento.estado.sediento": "Condition: thirsty",
+  "screen.renacimiento.estado.cansado": "Condition: tired",
+  "screen.renacimiento.estado.agotado": "Condition: exhausted",
+  "screen.renacimiento.estado.deshidratado": "Condition: dehydrated",
+  "death.attack.renacimiento.deshidratacion": "%1$s died of dehydration",
+  "renacimiento.configuration.ritmoSed": "Thirst rate",
+  "renacimiento.configuration.ritmoFatiga": "Fatigue rate"
 }
