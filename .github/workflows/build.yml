@@ -3,6 +3,9 @@ on: [push, workflow_dispatch]
 jobs:
   build:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: renacimiento
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -14,6 +17,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: renacimiento-jar
-          path: build/libs/*.jar
+          path: renacimiento/build/libs/*.jar
       - name: Pruebas en servidor de juego
         run: ./gradlew runGameTestServer
