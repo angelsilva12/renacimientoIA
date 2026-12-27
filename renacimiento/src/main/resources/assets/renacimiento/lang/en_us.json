@@ -48,5 +48,16 @@
   "message.renacimiento.filtro_saturado": "Filter saturated: add charcoal",
   "message.renacimiento.filtro_carga": "Bowls left to filter: %s",
   "renacimiento.configuration.ritmoHigiene": "Hygiene rate",
-  "renacimiento.configuration.riesgoAguaSucia": "Dirty water risk"
+  "renacimiento.configuration.riesgoAguaSucia": "Dirty water risk",
+  "item.renacimiento.hisopo": "Swab",
+  "item.renacimiento.muestra": "Sample",
+  "sample.renacimiento.agua_sucia": "Untreated water sample",
+  "sample.renacimiento.agua_filtrada": "Filtered water sample",
+  "sample.renacimiento.agua_hervida": "Boiled water sample",
+  "sample.renacimiento.tierra": "Soil sample",
+  "sample.renacimiento.alimento_fresco": "Fresh food sample",
+  "sample.renacimiento.alimento_deteriorado": "Spoiled food sample",
+  "sample.renacimiento.origen": "Source: %s",
+  "sample.renacimiento.dia": "Taken on day %s",
+  "message.renacimiento.muestra_tomada": "Collected: %s"
 }

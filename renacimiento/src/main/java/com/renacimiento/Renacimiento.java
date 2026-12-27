@@ -1,5 +1,6 @@
 package com.renacimiento;
 
+import com.renacimiento.biology.BiologyContent;
 import com.renacimiento.core.CoreEvents;
 import com.renacimiento.core.ModContent;
 import com.renacimiento.core.OpenTabletPayload;
@@ -23,6 +24,7 @@ public class Renacimiento {
         NeoForge.EVENT_BUS.addListener(CoreEvents::onLogin);
         SurvivalContent.register(modBus);
         SurvivalItems.register(modBus);
+        BiologyContent.register(modBus);
         modBus.addListener(SurvivalNetwork::register);
         SurvivalEvents.register(NeoForge.EVENT_BUS);
     }

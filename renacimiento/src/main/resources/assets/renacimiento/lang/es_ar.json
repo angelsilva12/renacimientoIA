@@ -48,5 +48,16 @@
   "message.renacimiento.filtro_saturado": "Filtro saturado: añade carbón vegetal",
   "message.renacimiento.filtro_carga": "Cuencos que aún puede filtrar: %s",
   "renacimiento.configuration.ritmoHigiene": "Ritmo de la higiene",
-  "renacimiento.configuration.riesgoAguaSucia": "Riesgo del agua sucia"
+  "renacimiento.configuration.riesgoAguaSucia": "Riesgo del agua sucia",
+  "item.renacimiento.hisopo": "Hisopo",
+  "item.renacimiento.muestra": "Muestra",
+  "sample.renacimiento.agua_sucia": "Muestra de agua sin tratar",
+  "sample.renacimiento.agua_filtrada": "Muestra de agua filtrada",
+  "sample.renacimiento.agua_hervida": "Muestra de agua hervida",
+  "sample.renacimiento.tierra": "Muestra de tierra",
+  "sample.renacimiento.alimento_fresco": "Muestra de alimento fresco",
+  "sample.renacimiento.alimento_deteriorado": "Muestra de alimento deteriorado",
+  "sample.renacimiento.origen": "Origen: %s",
+  "sample.renacimiento.dia": "Tomada el día %s",
+  "message.renacimiento.muestra_tomada": "Guardaste: %s"
 }

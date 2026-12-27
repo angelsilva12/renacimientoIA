@@ -1,3 +1,19 @@
+# Renacimiento 0.4.0-a (Punto 4, fase A: muestras)
+Minecraft 1.21.1 · NeoForge 21.1.268 · Java 21
+
+## Nuevo en la fase A
+- **Hisopo** (palo + hilo, da 2). Un solo uso.
+- **Muestras:** con un cuenco de agua o un alimento en la otra mano; mirando una fuente de agua; o sobre un bloque de tierra.
+- Cada muestra guarda tipo, procedencia, día y carga microbiana viable (cocos, bacilos, levaduras, mohos). La carga aún no se ve: la mostrará el microscopio (fase C).
+- Pruebas automáticas en `test/BiologyGameTests`.
+
+## Arquitectura
+`biology/BiologyContent` (registro) y `biology/sample` (datos y reglas). `biology` usa `survival` (cuencos); nunca al revés.
+
+## Plan de 0.4
+B: gelatina, placas e incubación · C: microscopio · D: fermentación y moho · E: cierre. Nada de esto existe todavía.
+
+---
 # Renacimiento 0.3.0 (Punto 3: higiene y agua)
 Minecraft 1.21.1 · NeoForge 21.1.268 · Java 21
 

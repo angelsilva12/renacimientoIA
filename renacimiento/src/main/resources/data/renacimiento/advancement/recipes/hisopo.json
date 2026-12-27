@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "material": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:string"
+          }
+        ]
+      }
+    },
+    "receta": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "renacimiento:hisopo"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "material",
+      "receta"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "renacimiento:hisopo"
+    ]
+  }
+}
