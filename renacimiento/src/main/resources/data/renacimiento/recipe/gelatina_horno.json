@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": {
+    "item": "renacimiento:caldo_huesos"
+  },
+  "result": {
+    "id": "renacimiento:gelatina_hueso"
+  },
+  "experience": 0.2,
+  "cookingtime": 400
+}

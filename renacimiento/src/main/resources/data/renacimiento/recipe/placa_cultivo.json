@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "renacimiento:gelatina_hueso"
+    },
+    {
+      "item": "renacimiento:placa_vacia"
+    },
+    {
+      "item": "renacimiento:placa_vacia"
+    }
+  ],
+  "result": {
+    "id": "renacimiento:placa_cultivo",
+    "count": 2
+  }
+}

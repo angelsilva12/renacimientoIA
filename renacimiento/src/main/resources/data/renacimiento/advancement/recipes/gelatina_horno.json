@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "material": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "renacimiento:caldo_huesos"
+          }
+        ]
+      }
+    },
+    "receta": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "renacimiento:gelatina_horno"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "material",
+      "receta"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "renacimiento:gelatina_horno"
+    ]
+  }
+}

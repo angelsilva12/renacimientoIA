@@ -1,3 +1,32 @@
+# Renacimiento 0.4.0-b (Punto 4, fase B: cultivos)
+Minecraft 1.21.1 · NeoForge 21.1.268 · Java 21
+
+## Nuevo en la fase B
+**Fabricación**
+- Caldo: 2 huesos + cuenco de agua potable. Fogata u horno → **gelatina de hueso**.
+- **Placa vacía:** 3 paneles de cristal en fila (da 3).
+- **Placa preparada:** gelatina + 2 placas vacías (da 2; devuelve el cuenco).
+
+**Uso**
+1. Coloca la placa.
+2. Clic con una muestra: inoculada. Sin muestra sirve de control.
+3. Clic con la mano vacía: se tapa e incuba durante 5 minutos (`ritmoIncubacion` acelera solo la incubación).
+4. Clic con la mano vacía: estado, temperatura y resultado. Romperla conserva el cultivo.
+
+**Reglas**
+- Ideal: 15-25 °C y sin sol directo. Menos de 15 °C crece lento; menos de 4 °C no crece.
+- A 31-32 °C la gelatina se arruina en unos 2 minutos; a 33 °C o más, en unos 20 s.
+- En desierto o sabana, incuba bajo tierra.
+- La temperatura sale del bioma, la altura y la fogata, fuego, lava, horno, hielo o nieve a 2 bloques.
+- Más de 20-30 s destapada: entra moho y bacterias del aire.
+- Resultado: sin crecimiento, escaso, moderado o abundante. A simple vista no se identifican especies.
+
+## Limitaciones
+- Solo incuba mientras la placa está colocada y su zona cargada; en el inventario se pausa.
+- Temperaturas y tiempos son aproximaciones jugables, no un protocolo real.
+- El microscopio llega en la fase C.
+
+---
 # Renacimiento 0.4.0-a (Punto 4, fase A: muestras)
 Minecraft 1.21.1 · NeoForge 21.1.268 · Java 21
 

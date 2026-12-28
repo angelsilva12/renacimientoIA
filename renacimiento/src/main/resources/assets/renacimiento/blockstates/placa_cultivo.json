@@ -1,0 +1,124 @@
+{
+  "variants": {
+    "crecimiento=0,estado=preparada,moho=false": {
+      "model": "renacimiento:block/placa_preparada"
+    },
+    "crecimiento=0,estado=preparada,moho=true": {
+      "model": "renacimiento:block/placa_preparada"
+    },
+    "crecimiento=1,estado=preparada,moho=false": {
+      "model": "renacimiento:block/placa_preparada"
+    },
+    "crecimiento=1,estado=preparada,moho=true": {
+      "model": "renacimiento:block/placa_preparada"
+    },
+    "crecimiento=2,estado=preparada,moho=false": {
+      "model": "renacimiento:block/placa_preparada"
+    },
+    "crecimiento=2,estado=preparada,moho=true": {
+      "model": "renacimiento:block/placa_preparada"
+    },
+    "crecimiento=3,estado=preparada,moho=false": {
+      "model": "renacimiento:block/placa_preparada"
+    },
+    "crecimiento=3,estado=preparada,moho=true": {
+      "model": "renacimiento:block/placa_preparada"
+    },
+    "crecimiento=0,estado=inoculada,moho=false": {
+      "model": "renacimiento:block/placa_inoculada"
+    },
+    "crecimiento=0,estado=inoculada,moho=true": {
+      "model": "renacimiento:block/placa_inoculada"
+    },
+    "crecimiento=1,estado=inoculada,moho=false": {
+      "model": "renacimiento:block/placa_inoculada"
+    },
+    "crecimiento=1,estado=inoculada,moho=true": {
+      "model": "renacimiento:block/placa_inoculada"
+    },
+    "crecimiento=2,estado=inoculada,moho=false": {
+      "model": "renacimiento:block/placa_inoculada"
+    },
+    "crecimiento=2,estado=inoculada,moho=true": {
+      "model": "renacimiento:block/placa_inoculada"
+    },
+    "crecimiento=3,estado=inoculada,moho=false": {
+      "model": "renacimiento:block/placa_inoculada"
+    },
+    "crecimiento=3,estado=inoculada,moho=true": {
+      "model": "renacimiento:block/placa_inoculada"
+    },
+    "crecimiento=0,estado=incubando,moho=false": {
+      "model": "renacimiento:block/placa_tapada_c0"
+    },
+    "crecimiento=0,estado=incubando,moho=true": {
+      "model": "renacimiento:block/placa_tapada_c0"
+    },
+    "crecimiento=1,estado=incubando,moho=false": {
+      "model": "renacimiento:block/placa_tapada_c1"
+    },
+    "crecimiento=1,estado=incubando,moho=true": {
+      "model": "renacimiento:block/placa_tapada_m1"
+    },
+    "crecimiento=2,estado=incubando,moho=false": {
+      "model": "renacimiento:block/placa_tapada_c2"
+    },
+    "crecimiento=2,estado=incubando,moho=true": {
+      "model": "renacimiento:block/placa_tapada_m2"
+    },
+    "crecimiento=3,estado=incubando,moho=false": {
+      "model": "renacimiento:block/placa_tapada_c3"
+    },
+    "crecimiento=3,estado=incubando,moho=true": {
+      "model": "renacimiento:block/placa_tapada_m3"
+    },
+    "crecimiento=0,estado=desarrollada,moho=false": {
+      "model": "renacimiento:block/placa_tapada_c0"
+    },
+    "crecimiento=0,estado=desarrollada,moho=true": {
+      "model": "renacimiento:block/placa_tapada_c0"
+    },
+    "crecimiento=1,estado=desarrollada,moho=false": {
+      "model": "renacimiento:block/placa_tapada_c1"
+    },
+    "crecimiento=1,estado=desarrollada,moho=true": {
+      "model": "renacimiento:block/placa_tapada_m1"
+    },
+    "crecimiento=2,estado=desarrollada,moho=false": {
+      "model": "renacimiento:block/placa_tapada_c2"
+    },
+    "crecimiento=2,estado=desarrollada,moho=true": {
+      "model": "renacimiento:block/placa_tapada_m2"
+    },
+    "crecimiento=3,estado=desarrollada,moho=false": {
+      "model": "renacimiento:block/placa_tapada_c3"
+    },
+    "crecimiento=3,estado=desarrollada,moho=true": {
+      "model": "renacimiento:block/placa_tapada_m3"
+    },
+    "crecimiento=0,estado=arruinada,moho=false": {
+      "model": "renacimiento:block/placa_arruinada"
+    },
+    "crecimiento=0,estado=arruinada,moho=true": {
+      "model": "renacimiento:block/placa_arruinada"
+    },
+    "crecimiento=1,estado=arruinada,moho=false": {
+      "model": "renacimiento:block/placa_arruinada"
+    },
+    "crecimiento=1,estado=arruinada,moho=true": {
+      "model": "renacimiento:block/placa_arruinada"
+    },
+    "crecimiento=2,estado=arruinada,moho=false": {
+      "model": "renacimiento:block/placa_arruinada"
+    },
+    "crecimiento=2,estado=arruinada,moho=true": {
+      "model": "renacimiento:block/placa_arruinada"
+    },
+    "crecimiento=3,estado=arruinada,moho=false": {
+      "model": "renacimiento:block/placa_arruinada"
+    },
+    "crecimiento=3,estado=arruinada,moho=true": {
+      "model": "renacimiento:block/placa_arruinada"
+    }
+  }
+}

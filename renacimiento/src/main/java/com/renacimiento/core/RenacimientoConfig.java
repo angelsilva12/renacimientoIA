@@ -25,6 +25,10 @@ public final class RenacimientoConfig {
             .comment("Probabilidad de malestar al beber un cuenco de agua sucia")
             .defineInRange("riesgoAguaSucia", 0.35, 0.0, 1.0);
 
+    public static final ModConfigSpec.DoubleValue INCUBATION_RATE = BUILDER
+            .comment("Velocidad de la incubación (10 = diez veces más rápida, para probar)")
+            .defineInRange("ritmoIncubacion", 1.0, 0.1, 100.0);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private RenacimientoConfig() {}

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "material": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "renacimiento:gelatina_hueso"
+          }
+        ]
+      }
+    },
+    "receta": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "renacimiento:placa_cultivo"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "material",
+      "receta"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "renacimiento:placa_cultivo"
+    ]
+  }
+}
