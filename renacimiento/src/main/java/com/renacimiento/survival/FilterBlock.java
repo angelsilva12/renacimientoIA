@@ -1,6 +1,8 @@
 package com.renacimiento.survival;
 
 import net.minecraft.core.BlockPos;
+import java.util.List;
+import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -8,6 +10,8 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemUtils;
 import net.minecraft.world.item.Items;
@@ -25,6 +29,11 @@ public class FilterBlock extends Block {
     public FilterBlock(Properties properties) {
         super(properties);
         registerDefaultState(stateDefinition.any().setValue(CHARGE, 8));
+    }
+
+    @Override
+    public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> lines, TooltipFlag flag) {
+        lines.add(Component.translatable("block.renacimiento.filtro_agua.desc").withStyle(ChatFormatting.GRAY));
     }
 
     @Override

@@ -1,5 +1,7 @@
 package com.renacimiento.client;
 
+import com.renacimiento.biology.microscope.OpenMicroscopePayload;
+import com.renacimiento.biology.microscope.SyncObservationsPayload;
 import com.renacimiento.core.ModContent;
 import com.renacimiento.core.OpenTabletPayload;
 import com.renacimiento.survival.SyncNeedsPayload;
@@ -22,6 +24,12 @@ public class RenacimientoClient {
         NeoForge.EVENT_BUS.addListener(SurvivalClient::onBlockClick);
         NeoForge.EVENT_BUS.addListener(SurvivalClient::onStartEating);
         SyncNeedsPayload.clientHandler = SurvivalClient::onSync;
+        SyncObservationsPayload.clientHandler = payload -> BiologyClient.log = payload.log();
+        OpenMicroscopePayload.clientHandler = payload -> {
+            Minecraft minecraft = Minecraft.getInstance();
+            minecraft.setScreen(new MicroscopeScreen(payload.observation()));
+            minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.SPYGLASS_USE, 1.0f));
+        };
         container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
         OpenTabletPayload.clientHandler = data -> {
             Minecraft minecraft = Minecraft.getInstance();

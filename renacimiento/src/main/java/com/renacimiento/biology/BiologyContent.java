@@ -4,6 +4,9 @@ import com.renacimiento.biology.culture.CultureData;
 import com.renacimiento.biology.culture.PlateBlock;
 import com.renacimiento.biology.culture.PlateBlockEntity;
 import com.renacimiento.biology.culture.PlateItem;
+import com.renacimiento.biology.microscope.MicroscopeBlock;
+import com.renacimiento.biology.microscope.MicroscopeEvents;
+import com.renacimiento.biology.microscope.ObservationLog;
 import com.renacimiento.biology.sample.Sample;
 import com.renacimiento.biology.sample.SampleItem;
 import com.renacimiento.biology.sample.SwabItem;
@@ -12,17 +15,21 @@ import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.MapColor;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
 /** Registro del contenido biológico. */
 public final class BiologyContent {
@@ -61,6 +68,18 @@ public final class BiologyContent {
     public static final DeferredItem<PlateItem> PLATE_ITEM = ITEMS.register("placa_cultivo",
             () -> new PlateItem(PLATE.get(), new Item.Properties().stacksTo(16)));
 
+    public static final DeferredBlock<MicroscopeBlock> MICROSCOPE = BLOCKS.register("microscopio",
+            () -> new MicroscopeBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE)
+                    .strength(1.5f).sound(SoundType.COPPER).noOcclusion()));
+    public static final DeferredItem<BlockItem> MICROSCOPE_ITEM = ITEMS.registerSimpleBlockItem(MICROSCOPE);
+
+    private static final DeferredRegister<AttachmentType<?>> ATTACHMENTS =
+            DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, ModContent.MODID);
+    /** El cuaderno es conocimiento: se conserva al morir. */
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<ObservationLog>> OBSERVATIONS =
+            ATTACHMENTS.register("observaciones", () -> AttachmentType.builder(() -> ObservationLog.EMPTY)
+                    .serialize(ObservationLog.CODEC).copyOnDeath().build());
+
     private static void fillTab(BuildCreativeModeTabContentsEvent event) {
         var tab = ResourceLocation.fromNamespaceAndPath(ModContent.MODID, "principal");
         if (!event.getTabKey().location().equals(tab)) return;
@@ -69,12 +88,15 @@ public final class BiologyContent {
         event.accept(BONE_GELATIN.get());
         event.accept(EMPTY_PLATE.get());
         event.accept(PLATE_ITEM.get());
+        event.accept(MICROSCOPE_ITEM.get());
     }
 
     public static void register(IEventBus modBus) {
         COMPONENTS.register(modBus);
         BLOCKS.register(modBus);
         BLOCK_ENTITIES.register(modBus);
+        ATTACHMENTS.register(modBus);
+        MicroscopeEvents.register(modBus);
         ITEMS.register(modBus);
         modBus.addListener(BiologyContent::fillTab);
     }

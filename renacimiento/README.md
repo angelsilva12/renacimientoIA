@@ -1,3 +1,16 @@
+# Renacimiento 0.4.0-c (Punto 4, fase C: microscopio)
+Minecraft 1.21.1 · NeoForge 21.1.268 · Java 21
+
+- **Microscopio sencillo:** cristal (panel) arriba, lingote de cobre en el centro, y abajo palo, cobre, palo.
+- Clic con una muestra o una placa incubada: vista de lo que hay. No gasta nada.
+- Se ven formas (esferas, bastones, óvalos, filamentos) y su abundancia, no especies.
+- En muestras no se distingue lo vivo de lo muerto: para eso está el cultivo.
+- **Cuaderno:** las 10 últimas observaciones, en la tablilla (botón «Observaciones»). Se conserva al morir.
+- Filtro: el objeto y su mensaje explican ahora cómo usarlo.
+
+Pendiente: fermentación y moho (fase D).
+
+---
 # Renacimiento 0.4.0-b2 (revisión de inmersión 0.1-0.3)
 Minecraft 1.21.1 · NeoForge 21.1.268 · Java 21
 
