@@ -6,6 +6,8 @@ import com.renacimiento.survival.SyncNeedsPayload;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.common.NeoForge;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import net.minecraft.sounds.SoundEvents;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
@@ -19,8 +21,13 @@ public class RenacimientoClient {
         NeoForge.EVENT_BUS.addListener(SurvivalClient::onEmptyClick);
         NeoForge.EVENT_BUS.addListener(SurvivalClient::onBlockClick);
         NeoForge.EVENT_BUS.addListener(SurvivalClient::onStartEating);
-        SyncNeedsPayload.clientHandler = data -> SurvivalClient.state = data;
+        SyncNeedsPayload.clientHandler = SurvivalClient::onSync;
         container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
-        OpenTabletPayload.clientHandler = data -> Minecraft.getInstance().setScreen(new TabletScreen(data));
+        OpenTabletPayload.clientHandler = data -> {
+            Minecraft minecraft = Minecraft.getInstance();
+            minecraft.setScreen(new TabletScreen(data));
+            // Golpe suave de cerámica; solo lo oye quien consulta.
+            minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.DECORATED_POT_HIT, 1.1f));
+        };
     }
 }

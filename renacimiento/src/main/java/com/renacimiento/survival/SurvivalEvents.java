@@ -48,6 +48,7 @@ public final class SurvivalEvents {
         bus.addListener(SurvivalEvents::onUseItem);
         bus.addListener(SurvivalEvents::onCommands);
         Hygiene.register(bus);
+        Immersion.register(bus);
     }
 
     /** Se ejecuta una vez por segundo. */
@@ -107,7 +108,7 @@ public final class SurvivalEvents {
 
         if (water <= 0 && player.tickCount % 80 == 0) dehydrate(player, level);
         PacketDistributor.sendToPlayer(player, new SyncNeedsPayload(water, fatigue, days,
-                updated.body(), updated.mouth()));
+                updated.body(), updated.mouth(), !player.isSleeping() && player.isCrouching() && still));
     }
 
     /** Mismos límites que el hambre vanilla según la dificultad. */
@@ -183,6 +184,7 @@ public final class SurvivalEvents {
             player.setItemInHand(event.getHand(), ItemUtils.createFilledResult(event.getItemStack(), player,
                     new ItemStack(SurvivalItems.DIRTY_WATER.get())));
             Drinking.sound(player, SoundEvents.BOTTLE_FILL);
+            Immersion.splash(player.serverLevel(), pos);
         }
         event.setCancellationResult(InteractionResult.SUCCESS);
         event.setCanceled(true);

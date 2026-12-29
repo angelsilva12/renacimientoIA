@@ -74,6 +74,8 @@ public class BathtubBlock extends Block {
         SurvivalContent.update(player, data -> data.addBody(amount));
         level.setBlock(pos, state.setValue(FULL, false), 3);
         Drinking.sound(player, SoundEvents.PLAYER_SPLASH);
+        // Solo el baño con jabón (100) hace espuma.
+        Immersion.wash(player.serverLevel(), pos.getX() + 0.5, pos.getY() + 0.8, pos.getZ() + 0.5, amount >= 100);
         Drinking.message(player, "message.renacimiento.lavado");
     }
 }

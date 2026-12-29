@@ -28,6 +28,7 @@ public class SoapItem extends Item {
             server.getCooldowns().addCooldown(this, 40);
             stack.hurtAndBreak(1, server, LivingEntity.getSlotForHand(hand));
             Drinking.sound(server, SoundEvents.PLAYER_SPLASH);
+            Immersion.wash(server.serverLevel(), server.getX(), server.getY() + 1.0, server.getZ(), true);
             Drinking.message(server, "message.renacimiento.lavado");
         }
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());

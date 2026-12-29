@@ -3,7 +3,7 @@
   "textures": {
     "madera": "minecraft:block/spruce_planks",
     "particle": "minecraft:block/spruce_planks",
-    "agua": "minecraft:block/light_blue_concrete"
+    "agua": "renacimiento:block/tina_agua"
   },
   "elements": [
     {

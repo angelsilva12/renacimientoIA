@@ -57,6 +57,7 @@ public final class Drinking {
             risk(player, swamp ? 0.8f : 0.4f);
         }
         sound(player, SoundEvents.GENERIC_DRINK);
+        Immersion.sip(player, pos);
     }
 
     static void risk(ServerPlayer player, float factor) {

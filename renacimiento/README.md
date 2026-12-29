@@ -1,3 +1,17 @@
+# Renacimiento 0.4.0-b2 (revisión de inmersión 0.1-0.3)
+Minecraft 1.21.1 · NeoForge 21.1.268 · Java 21
+
+Solo presentación: recetas, valores, probabilidades, tiempos y datos guardados no cambian.
+
+- **Tablilla:** textura y pantalla de barro, aparición breve, golpe de cerámica.
+- **HUD:** placa de barro con iconos que ya no tapa el hambre; la fatiga va rayada; aviso de «Descansando…».
+- **Avisos:** uno al cruzar cada umbral (agua ≤ 6, fatiga ≥ 70, higiene o dientes < 30).
+- **Agua:** texturas y descripciones por tipo, salpicadura al beber y llenar, goteo en el filtro, siseo y vapor en la fogata.
+- **Higiene:** espuma con jabón (agua y tina), agua animada en la tina, sonido al fabricar lejía y jabón.
+
+Pendiente de revisar en el juego: todo lo visual y sonoro.
+
+---
 # Renacimiento 0.4.0-b (Punto 4, fase B: cultivos)
 Minecraft 1.21.1 · NeoForge 21.1.268 · Java 21
 

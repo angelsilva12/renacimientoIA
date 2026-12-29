@@ -40,7 +40,7 @@ public class FilterBlock extends Block {
             if (!level.isClientSide()) {
                 level.setBlock(pos, state.setValue(CHARGE, 8), 3);
                 stack.consume(1, player);
-                level.playSound(null, pos, SoundEvents.PLAYER_SPLASH, SoundSource.BLOCKS, 0.4f, 0.8f);
+                Immersion.refill(level, pos);
             }
             return ItemInteractionResult.sidedSuccess(level.isClientSide());
         }
@@ -53,6 +53,7 @@ public class FilterBlock extends Block {
                     player.setItemInHand(hand, ItemUtils.createFilledResult(stack, player,
                             new ItemStack(SurvivalItems.FILTERED_WATER.get())));
                     level.playSound(null, pos, SoundEvents.BOTTLE_FILL, SoundSource.BLOCKS, 1.0f, 1.0f);
+                    Immersion.drip(level, pos);
                 }
             }
             return ItemInteractionResult.sidedSuccess(level.isClientSide());
