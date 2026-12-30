@@ -51,14 +51,17 @@ public class SwabItem extends Item {
         if (sample == null && clicked != null) sample = SampleSources.fromBlock(level, clicked);
         if (sample == null) return false;
 
-        if (!level.isClientSide()) {
-            player.getItemInHand(hand).consume(1, player);
-            ItemStack result = new ItemStack(BiologyContent.SAMPLE_ITEM.get());
-            result.set(BiologyContent.SAMPLE.get(), sample);
-            if (!player.getInventory().add(result)) player.drop(result, false);
-            player.displayClientMessage(Component.translatable("message.renacimiento.muestra_tomada",
-                    Component.translatable(sample.nameKey())), true);
-        }
+        if (!level.isClientSide()) collect(player, player.getItemInHand(hand), sample);
         return true;
+    }
+
+    /** Gasta un hisopo y entrega la muestra. Solo en el servidor. */
+    public static void collect(Player player, ItemStack swab, Sample sample) {
+        swab.consume(1, player);
+        ItemStack result = new ItemStack(BiologyContent.SAMPLE_ITEM.get());
+        result.set(BiologyContent.SAMPLE.get(), sample);
+        if (!player.getInventory().add(result)) player.drop(result, false);
+        player.displayClientMessage(Component.translatable("message.renacimiento.muestra_tomada",
+                Component.translatable(sample.nameKey())), true);
     }
 }

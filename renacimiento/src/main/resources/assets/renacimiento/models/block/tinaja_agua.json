@@ -1,0 +1,26 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "liquido": "renacimiento:block/tina_agua",
+    "particle": "renacimiento:block/tina_agua"
+  },
+  "elements": [
+    {
+      "from": [
+        4,
+        11,
+        4
+      ],
+      "to": [
+        12,
+        11,
+        12
+      ],
+      "faces": {
+        "up": {
+          "texture": "#liquido"
+        }
+      }
+    }
+  ]
+}

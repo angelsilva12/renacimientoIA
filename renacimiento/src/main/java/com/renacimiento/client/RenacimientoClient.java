@@ -23,6 +23,7 @@ public class RenacimientoClient {
         NeoForge.EVENT_BUS.addListener(SurvivalClient::onEmptyClick);
         NeoForge.EVENT_BUS.addListener(SurvivalClient::onBlockClick);
         NeoForge.EVENT_BUS.addListener(SurvivalClient::onStartEating);
+        NeoForge.EVENT_BUS.addListener(BiologyClient::onTooltip);
         SyncNeedsPayload.clientHandler = SurvivalClient::onSync;
         SyncObservationsPayload.clientHandler = payload -> BiologyClient.log = payload.log();
         OpenMicroscopePayload.clientHandler = payload -> {

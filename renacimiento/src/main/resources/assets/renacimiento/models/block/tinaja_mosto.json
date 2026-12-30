@@ -1,0 +1,26 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "liquido": "renacimiento:block/liquido_mosto",
+    "particle": "renacimiento:block/liquido_mosto"
+  },
+  "elements": [
+    {
+      "from": [
+        4,
+        11,
+        4
+      ],
+      "to": [
+        12,
+        11,
+        12
+      ],
+      "faces": {
+        "up": {
+          "texture": "#liquido"
+        }
+      }
+    }
+  ]
+}

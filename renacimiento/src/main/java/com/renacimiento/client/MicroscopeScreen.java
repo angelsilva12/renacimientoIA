@@ -195,11 +195,19 @@ public class MicroscopeScreen extends Screen {
     private String note() {
         if (observation.ruined()) return "derretida";
         if (observation.contaminated()) return "aire";
+        if (fungus()) return "hongo";
         if (observation.culture()) {
             boolean grew = observation.levels().values().stream().anyMatch(level -> level > 0);
             return grew ? "crecio" : "sin_crecimiento";
         }
         return isTreatedWater() ? "viables" : "sucia";
+    }
+
+    /** Moho crecido (en un cultivo, pan o brebaje), no las pocas esporas de una muestra normal. */
+    private boolean fungus() {
+        String path = observation.type().getPath();
+        return observation.level(Microbes.MOLD) >= 2 && (observation.culture()
+                || path.equals("alimento_mohoso") || path.equals("brebaje_echado"));
     }
 
     private static void disk(GuiGraphics graphics, int cx, int cy, int radius, int color) {

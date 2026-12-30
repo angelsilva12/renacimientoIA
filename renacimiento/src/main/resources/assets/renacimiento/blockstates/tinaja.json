@@ -1,0 +1,62 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "renacimiento:block/tinaja"
+      }
+    },
+    {
+      "when": {
+        "tapada": "true"
+      },
+      "apply": {
+        "model": "renacimiento:block/tinaja_tapa"
+      }
+    },
+    {
+      "when": {
+        "tapada": "false",
+        "contenido": "agua"
+      },
+      "apply": {
+        "model": "renacimiento:block/tinaja_agua"
+      }
+    },
+    {
+      "when": {
+        "tapada": "false",
+        "contenido": "mosto"
+      },
+      "apply": {
+        "model": "renacimiento:block/tinaja_mosto"
+      }
+    },
+    {
+      "when": {
+        "tapada": "false",
+        "contenido": "bebida"
+      },
+      "apply": {
+        "model": "renacimiento:block/tinaja_bebida"
+      }
+    },
+    {
+      "when": {
+        "tapada": "false",
+        "contenido": "agrio|vinagre"
+      },
+      "apply": {
+        "model": "renacimiento:block/tinaja_vinagre"
+      }
+    },
+    {
+      "when": {
+        "tapada": "false",
+        "contenido": "echada"
+      },
+      "apply": {
+        "model": "renacimiento:block/tinaja_echada"
+      }
+    }
+  ]
+}

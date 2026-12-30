@@ -1,0 +1,73 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "tapa": "minecraft:block/spruce_planks",
+    "particle": "minecraft:block/spruce_planks"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        14,
+        2
+      ],
+      "to": [
+        14,
+        15,
+        14
+      ],
+      "faces": {
+        "down": {
+          "texture": "#tapa"
+        },
+        "up": {
+          "texture": "#tapa"
+        },
+        "north": {
+          "texture": "#tapa"
+        },
+        "south": {
+          "texture": "#tapa"
+        },
+        "east": {
+          "texture": "#tapa"
+        },
+        "west": {
+          "texture": "#tapa"
+        }
+      }
+    },
+    {
+      "from": [
+        7,
+        15,
+        7
+      ],
+      "to": [
+        9,
+        16,
+        9
+      ],
+      "faces": {
+        "down": {
+          "texture": "#tapa"
+        },
+        "up": {
+          "texture": "#tapa"
+        },
+        "north": {
+          "texture": "#tapa"
+        },
+        "south": {
+          "texture": "#tapa"
+        },
+        "east": {
+          "texture": "#tapa"
+        },
+        "west": {
+          "texture": "#tapa"
+        }
+      }
+    }
+  ]
+}

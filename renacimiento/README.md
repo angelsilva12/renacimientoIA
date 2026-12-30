@@ -1,3 +1,66 @@
+# Renacimiento 0.4.0-d (Punto 4, fase D: fermentación y pan)
+Minecraft 1.21.1 · NeoForge 21.1.268 · Java 21
+
+## Nuevo en la fase D
+**Fabricación**
+- **Tinaja de fermentación:** 7 ladrillos (objeto) en forma de U.
+- Productos: **cuenco de bebida fermentada** y **cuenco de vinagre**.
+
+**Usar la tinaja**
+1. Échale de 1 a 3 cuencos de agua y luego algo dulce. La fruta trae levaduras; el azúcar no.
+2. Agáchate + clic con la mano vacía: se tapa. Sin aire, las levaduras hacen alcohol.
+3. Destapada entra aire: el alcohol se vuelve vinagre.
+4. Clic con un cuenco vacío: saca una ración (o tira lo echado a perder).
+5. Clic con la mano vacía: estado, señales y temperatura.
+- Con un hisopo tomas una muestra para el microscopio. Con una muestra de otra cosa siembras sus microbios.
+
+| Ingrediente | Azúcar | Levaduras |
+|---|---|---|
+| Manzana | 3 | 25 |
+| Sandía (rodaja) | 2 | 10 |
+| Bayas | 1 | 15 |
+| Botella de miel | 4 | 10 |
+| Azúcar | 4 | 0 |
+
+**Reglas**
+- Grados posibles = azúcar × 1,5 / cuencos de agua (máximo 14). Más tiempo, más alcohol hasta agotar el azúcar.
+- Bebida desde 2,5°; vinagre desde acidez 2,5.
+- Agua hervida: no se daña estando tapada. Filtrada: aguanta si llega pronto a 4°; con más de 30 °C se daña. Sucia: se daña.
+- Destapada mucho rato antes de tener alcohol: entran cosas del aire.
+- Menos de 4 °C no fermenta; menos de 18 °C va lento; más de 40 °C mueren las levaduras.
+- Tapada se puede recoger con su contenido; destapada se derrama al romperla.
+- `ritmoFermentacion` acelera solo la tinaja (para probar).
+
+**Pan**
+- A los 4 días de juego se vuelve **pan pasado**. Con 6 puntos de moho se vuelve **pan con moho**.
+- Puntos por día: templado 1, húmedo (selva, pantano, lluvia) 2, seco o por debajo de 15 °C 0.
+- Aplica al inventario (supervivencia y aventura) y a cofres, barriles y demás al abrirlos.
+- El hisopo distingue pan fresco, pasado y con moho. El microscopio muestra hifas y esporas, sin decir cuál moho es.
+- Se puede desactivar con `deterioroAlimentos`.
+
+## Arquitectura
+`biology/fermentation` (`FermentationRules`: reglas sin Minecraft; `FermenterBlock` y su block entity) y `biology/spoilage` (`SpoilageRules` y `Spoilage`). Datos nuevos: componentes `fermento` y `frescura`. No cambia ningún identificador ni dato anterior.
+
+## Pruebas automáticas
+`test/FermentationGameTests` y `test/SpoilageGameTests`; corren con `runGameTestServer` en GitHub Actions.
+
+## Pruebas pendientes (a mano)
+- [ ] Aspecto de la tinaja (abierta, tapada y cada contenido), texturas y burbujas.
+- [ ] Tapar agachado con escudo o antorcha en la otra mano.
+- [ ] Pan en inventario y cofres tras `/time add 6d` (en llanura y en desierto).
+- [ ] Microscopio con pan con moho, bebida y vinagre.
+- [ ] Servidor con dos jugadores y un mundo guardado con 0.4.0-c.
+
+## Limitaciones
+- La tinaja solo avanza colocada y con su zona cargada.
+- El pan de un cofre se actualiza al abrirlo, con el clima de donde está el jugador. Las tolvas no lo revisan.
+- Panes guardados en días distintos quedan en montones separados.
+- La bebida y el vinagre todavía no se beben ni se usan: llegan con química y medicina.
+- Valores jugables, no un protocolo real de fermentación.
+
+Pendiente: fase E (cierre de la integración con el agua, persistencia, pruebas y documentación).
+
+---
 # Renacimiento 0.4.0-c (Punto 4, fase C: microscopio)
 Minecraft 1.21.1 · NeoForge 21.1.268 · Java 21
 

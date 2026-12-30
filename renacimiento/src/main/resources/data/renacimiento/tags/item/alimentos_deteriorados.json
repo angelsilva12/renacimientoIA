@@ -2,6 +2,8 @@
   "values": [
     "minecraft:rotten_flesh",
     "minecraft:spider_eye",
-    "minecraft:poisonous_potato"
+    "minecraft:poisonous_potato",
+    "renacimiento:pan_pasado",
+    "renacimiento:pan_mohoso"
   ]
 }

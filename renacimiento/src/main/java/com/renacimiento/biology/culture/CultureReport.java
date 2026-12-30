@@ -48,7 +48,7 @@ public final class CultureReport {
         return Component.translatable("culture.renacimiento." + key, args);
     }
 
-    private static String time(float seconds) {
+    public static String time(float seconds) {
         int total = (int) seconds;
         return total / 60 + ":" + (total % 60 < 10 ? "0" : "") + total % 60;
     }

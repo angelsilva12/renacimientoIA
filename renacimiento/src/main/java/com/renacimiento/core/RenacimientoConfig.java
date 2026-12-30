@@ -29,6 +29,14 @@ public final class RenacimientoConfig {
             .comment("Velocidad de la incubación (10 = diez veces más rápida, para probar)")
             .defineInRange("ritmoIncubacion", 1.0, 0.1, 100.0);
 
+    public static final ModConfigSpec.DoubleValue FERMENTATION_RATE = BUILDER
+            .comment("Velocidad de la fermentación (10 = diez veces más rápida, para probar)")
+            .defineInRange("ritmoFermentacion", 1.0, 0.1, 100.0);
+
+    public static final ModConfigSpec.BooleanValue FOOD_SPOILAGE = BUILDER
+            .comment("El pan guardado se pone pasado y puede criar moho")
+            .define("deterioroAlimentos", true);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private RenacimientoConfig() {}
